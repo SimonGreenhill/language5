@@ -1,5 +1,6 @@
 {% load django_tables2 %}
 {% load i18n %}
+{% load website_tags %}
 {% if table.page %}
     <div class="table-container">
 {% endif %}
@@ -47,7 +48,7 @@
     {% with table.page.paginator.count as total %}
         {% with table.page.object_list|length as count %}
             {% block pagination %}
-            <nav aria-label="Pages"><ul class="pagination pagination-lg justify-content-center">
+            <nav aria-label="Pages"><ul class="pagination justify-content-center flex-wrap">
                     {% if table.page.has_previous %}
                         {% block pagination.previous %}
                             <li class="page-item">
@@ -55,10 +56,14 @@
                             </li>
                         {% endblock pagination.previous %}
                     {% endif %}
-                    {% for p in table.page.paginator.page_range %}
+                    {% for p in table.page|elided_pages %}
+                        {% if p == table.page.paginator.ELLIPSIS %}
+                        <li class="page-item disabled"><span class="page-link">{{ p }}</span></li>
+                        {% else %}
                         <li class="page-item{% if p == table.page.number %} active{% endif %}">
                             <a class="page-link" href="{% querystring_replace table.prefixed_page_field=p %}">{{ p }}</a>
                         </li>
+                        {% endif %}
                     {% endfor %}
                     
                     {% if table.page.has_next %}

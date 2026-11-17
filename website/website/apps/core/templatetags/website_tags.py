@@ -47,6 +47,11 @@ def classification_nodes(classification):
     """Splits a classification string into its nodes"""
     return [_.strip() for _ in classification.split(",") if _.strip()] if classification else []
 
+@register.filter
+def elided_pages(page):
+    """Page numbers around the current page, with … gaps: 1 2 … 7 8 [9] 10 11 … 40 41"""
+    return page.paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1)
+
 @register.inclusion_tag('includes/map.html')
 def show_map(location, language=None, radius=7):
     """Map centred on `location`, with other TNG languages within `radius` degrees"""

@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.contrib.auth.models import User
 from website.apps.core.templatetags.website_tags import link_ethnologue
 from website.apps.core.templatetags.website_tags import link_olac
@@ -63,3 +63,11 @@ class Test_IfInstalledSyntax(TestCase):
         from django.template import Template, TemplateSyntaxError
         with self.assertRaises(TemplateSyntaxError):
             Template('{% load website_tags %}{% ifinstalled %}x{% endifinstalled %}')
+
+
+class Test_ElidedPages(SimpleTestCase):
+    def test_elides_long_ranges(self):
+        from django.core.paginator import Paginator
+        from website.apps.core.templatetags.website_tags import elided_pages
+        page = Paginator(range(1000), 10).page(50)
+        self.assertEqual(list(elided_pages(page)), [1, '…', 48, 49, 50, 51, 52, '…', 100])
