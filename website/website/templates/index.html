@@ -23,16 +23,7 @@
                        placeholder="Search languages, words, sources…" aria-label="Search the database">
                 <button class="btn btn-primary btn-lg" type="submit">Search</button>
             </form>
-            <div class="row row-cols-2 row-cols-sm-4 g-2 home-stats">
-                {% for value, label, url in stats %}
-                    <div class="col">
-                        <a href="{% url url %}">
-                            <span class="value">{{ value|intcomma }}</span>
-                            <span class="label">{{ label }}</span>
-                        </a>
-                    </div>
-                {% endfor %}
-            </div>
+            {% include "includes/stats.html" %}
         </div>
         <div class="col-lg-6 text-center">
             <a href="{% url "maps:language-map" %}" title="Open the language map">

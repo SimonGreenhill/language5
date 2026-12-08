@@ -10,6 +10,8 @@
 {% block content %}
     <h1 class="mb-4">Statistics</h1>
 
+    <div class="mb-5">{% include "includes/stats.html" %}</div>
+
     <div class="row">
     {% for chart in charts %}
         <div class="col-md-6 mb-4">
@@ -38,11 +40,18 @@
     var teal = getComputedStyle(document.documentElement).getPropertyValue('--bs-primary').trim() || '#176273';
     document.querySelectorAll('canvas.chart').forEach(function (canvas) {
         var d = JSON.parse(document.getElementById(canvas.dataset.source).textContent);
+        // smooth: keep one real point per quarter (plus the last), curve through them
+        var points = [], quarter = 91 * 864e5;
+        d.x.forEach(function (x, i) {
+            if (!points.length || x - points[points.length - 1].x >= quarter || i === d.x.length - 1) {
+                points.push({x: x, y: d.y[i]});
+            }
+        });
         new Chart(canvas, {
             type: 'line',
             data: {datasets: [{
                 label: d.name, borderColor: teal, borderWidth: 2, pointRadius: 0,
-                data: d.x.map(function (x, i) { return {x: x, y: d.y[i]}; })
+                cubicInterpolationMode: 'monotone', data: points
             }]},
             options: {
                 responsive: true,

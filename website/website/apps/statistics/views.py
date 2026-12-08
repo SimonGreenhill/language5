@@ -5,6 +5,7 @@ from django.db.models import Count
 from website.apps.statistics.models import StatisticalValue, statistic
 
 from website.apps.core.models import Family
+from website.apps.core.views import headline_stats
 
 GRAPH_START = datetime.strptime(
     "01 Apr 2013 00:00:00", "%d %b %Y %H:%M:%S"
@@ -50,7 +51,7 @@ def make_family_chart(top=15):
 
 def statistics(request):
     """Shows statistics"""
-    out = {'charts': []}
+    out = {'charts': [], 'stats': headline_stats()}
     
     # add line graphs
     for i, label in enumerate(statistic.get_graphing(), 1):

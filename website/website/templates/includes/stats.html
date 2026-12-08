@@ -1,0 +1,11 @@
+{% load humanize %}
+<div class="row row-cols-2 row-cols-sm-4 g-2 home-stats">
+    {% for value, label, url in stats %}
+        <div class="col">
+            <a href="{% url url %}">
+                <span class="value">{{ value|intcomma }}</span>
+                <span class="label">{{ label }}</span>
+            </a>
+        </div>
+    {% endfor %}
+</div>
