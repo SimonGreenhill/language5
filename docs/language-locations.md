@@ -22,20 +22,11 @@ Local data, Glottolog v5.4: 1068 of 1081 languages located (was 998). Unlocated:
 
 ## Languages without a glottocode (no location)
 
-Suggestions from Glottolog v5.4, to check before setting. None applied.
+Checked on prod 2026-12-09. The earlier fixes (see `classification-standardise.md`) already set
+`magi1243`, `kamo1255`, `morm1235`, `sout2950`, `lowe1423`, `nort3379` and `raic1241`; the local DB predates them.
 
-| TNG slug | Suggestion | Confidence |
-|---|---|---|
-| magi-musak | `musa1266` Aisi (ISO mmq, alias Musak) | medium: Glottolog puts it in East Sogeram, TNG in Wanang/Emuan |
-| unknown1 (possibly Konomala) | `kono1269` Konomala | low: name says "possibly"; Austronesian |
-| proto-north-adelbert | `nort3379` Northern Adelbert, or `grea1298` Greater Northern Adelbert | medium |
-| proto-tibor-omosa | none; nearest `kumi1250` Kumil-Tibor, `omos1240` Omosan | low |
-| proto-pihom | none; Glottolog splits Pihom into Kumil-Tibor and Omosan | none |
-| proto-isumrud | none (Ross's Isumrud: Dimir, Kowan, Mabuso, not a Glottolog node) | none |
-| proto-central-sogeram | none; parent `soge1235` Sogeram | none |
-| proto-sub-rai | none; parent `raic1241` Rai Coast | none |
-| proto-eleman-koriki | none; nearest `nucl1580` Eleman | low |
-| kupera-pukwa, mowata | no name match | none |
-| mohr | `mohr1238` Mohrano (dialect, name only) | low |
+Still without a glottocode on prod: proto-central-sogeram, proto-eleman-koriki, proto-isumrud,
+proto-pihom, proto-tibor-omosa, unknown1. No clear Glottolog node for any of them
+(candidates in `classification-standardise.md`).
 
-`proto-lower-sepik` has `lowe1437`, a family node with no coordinates in Glottolog.
+Family-level glottocodes (`nort3379`, `raic1241`, `lowe1423`) get a location only if Glottolog gives the family coordinates; `sync_locations` lists the ones it can't place.
