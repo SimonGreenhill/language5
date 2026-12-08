@@ -8,7 +8,7 @@ from django.views.generic import DetailView, TemplateView
 from django.core.paginator import EmptyPage, PageNotAnInteger
 
 from website.apps.core.models import Family, Language, AlternateName, Source
-from website.apps.core.models import Location
+from website.apps.core.models import locations_for
 
 from django_tables2 import SingleTableView, RequestConfig
 from website.apps.core.crawler_trap import (
@@ -256,14 +256,7 @@ def language_detail(request, language):
         out['sources_used'] = Source.objects.filter(pk__in=source_ids)
         
         # location
-        out['location'] = None
-        if my_lang.isocode:
-            try:
-                out['location'] = Location.objects.filter(
-                    isocode=my_lang.isocode
-                )[0]
-            except (Location.DoesNotExist, IndexError):
-                pass  # keep out['location'] as None
+        out['location'] = locations_for([my_lang]).get(my_lang.pk)
                 
             
         # load lexicon if installed.

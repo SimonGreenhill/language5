@@ -16,9 +16,9 @@ class TestGroupByOrdering(TestCase):
         for name in ('Zeta', 'Muon', 'Alpha'):
             fam = Family.objects.create(family=name, slug=name.lower(), editor=ed)
             src = Source.objects.create(author=name, year='2000', slug=name.lower(), editor=ed)
-            lang = Language.objects.create(language=name, slug=name.lower(), isocode=name[:3].lower(), editor=ed)
+            lang = Language.objects.create(language=name, slug=name.lower(), isocode=name[:3].lower(), glottocode=name[:4].lower() + '1234', editor=ed)
             lang.family.add(fam)
-            Location.objects.create(isocode=lang.isocode, latitude=0, longitude=0, editor=ed)
+            Location.objects.create(glottocode=lang.glottocode, latitude=0, longitude=0, editor=ed)
             lex = Lexicon.objects.create(language=lang, source=src, word=word, entry='x', editor=ed)
             cs = CognateSet.objects.create(protoform=name, editor=ed)
             Cognate.objects.create(lexicon=lex, cognateset=cs, source=src, editor=ed)

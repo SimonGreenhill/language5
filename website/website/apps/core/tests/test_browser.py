@@ -54,12 +54,12 @@ class BrowserTestCase(StaticLiveServerTestCase):
 
     def setUp(self):
         self.editor = User.objects.create_superuser('admin', 'admin@example.com', 'test')
-        self.lang = Language.objects.create(language='Kuman', slug='kuman', isocode='kue', editor=self.editor)
+        self.lang = Language.objects.create(language='Kuman', slug='kuman', isocode='kue', glottocode='kuma1280', editor=self.editor)
         self.source = Source.objects.create(author='Trefry', year='1969', slug='trefry1969', editor=self.editor)
         self.word = Word.objects.create(word='Hand', slug='hand', editor=self.editor)
         self.lex1 = Lexicon.objects.create(language=self.lang, source=self.source, word=self.word, entry='ku', editor=self.editor)
         self.lex2 = Lexicon.objects.create(language=self.lang, source=self.source, word=self.word, entry='kan', editor=self.editor)
-        Location.objects.create(isocode='kue', latitude=-6.0, longitude=145.0, editor=self.editor)
+        Location.objects.create(glottocode='kuma1280', latitude=-6.0, longitude=145.0, editor=self.editor)
 
         self.context = self.browser.new_context(permissions=['clipboard-read', 'clipboard-write'])
         # keep tests offline and deterministic: drop anything not served by the live server
@@ -235,7 +235,7 @@ class TestEntryWithImage(BrowserTestCase):
 class TestPublicPages(BrowserTestCase):
     def test_language_map_labels_fullscreen_spiderfy(self):
         # a second language at the same location, with markup in its name
-        Language.objects.create(language='Ku<b>x</b>', slug='kux', isocode='kue', editor=self.editor)
+        Language.objects.create(language='Ku<b>x</b>', slug='kux', isocode='kue', glottocode='kuma1280', editor=self.editor)
         Lexicon.objects.create(language=Language.objects.get(slug='kux'), source=self.source, word=self.word, entry='a', editor=self.editor)
         self.open(reverse('maps:language-map'))
         self.page.wait_for_selector('.leaflet-tooltip')
@@ -251,8 +251,8 @@ class TestPublicPages(BrowserTestCase):
     def test_crowded_map_labels_on_hover_then_zoom(self):
         for i in range(60):
             iso = 'x%02d' % i
-            lang = Language.objects.create(language=f'Lang{i}', slug=f'lang{i}', isocode=iso, editor=self.editor)
-            Location.objects.create(isocode=iso, latitude=-6 + i / 10, longitude=145 + i / 10, editor=self.editor)
+            lang = Language.objects.create(language=f'Lang{i}', slug=f'lang{i}', isocode=iso, glottocode=f'x{i:03d}1234', editor=self.editor)
+            Location.objects.create(glottocode=f'x{i:03d}1234', latitude=-6 + i / 10, longitude=145 + i / 10, editor=self.editor)
             Lexicon.objects.create(language=lang, source=self.source, word=self.word, entry='e', editor=self.editor)
         self.open(reverse('maps:language-map'))
         self.page.wait_for_selector('.leaflet-marker-icon')

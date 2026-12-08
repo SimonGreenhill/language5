@@ -1,43 +1,24 @@
 from django.views.generic import DetailView, ListView
 from django.urls import reverse
-from website.apps.core.models import Language, Location
+from website.apps.core.models import Language, locations_for
 from website.apps.lexicon.models import Word, CognateSet
 
 
 def prepare_map_data(queryset):
-    # this is a bit horrific but minimises database queries.
-    # 1. get entries and store in `entries`
-    isos = set()
-    entries = []
-    for e in queryset:
-        if e.language.isocode and len(e.language.isocode) == 3:
-            entries.append({
-                'label': e.entry,
-                'language': e.language,
-                'isocode': e.language.isocode,
-                'url': reverse(
-                    'language-detail', kwargs={'language': e.language.slug}
-                ),
-            })
-            # save isocode
-            isos.add(e.language.isocode)
-    
-    # 2. get locations for the isocodes we've seen and store in a lookup table
-    locations = {}
-    for loc in Location.objects.filter(isocode__in=list(isos)):
-        locations[loc.isocode] = loc
-    
-    # 3. loop back through entries and plug in location data if we know it.
-    final = []
-    for e in entries:
-        if e['isocode'] in locations:
-            e['latitude'] = locations[e['isocode']].latitude
-            e['longitude'] = locations[e['isocode']].longitude
-            final.append(e)
-        else:
-            # ignore entries without lats/longs
-            continue
-    return final
+    """Map records for lexicon entries whose language has a location"""
+    entries = list(queryset)
+    locations = locations_for({e.language for e in entries})
+    return [
+        {
+            'label': e.entry,
+            'language': e.language,
+            'isocode': e.language.isocode,
+            'url': reverse('language-detail', kwargs={'language': e.language.slug}),
+            'latitude': locations[e.language_id].latitude,
+            'longitude': locations[e.language_id].longitude,
+        }
+        for e in entries if e.language_id in locations
+    ]
 
 
 class LanguageMap(ListView):

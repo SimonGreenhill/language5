@@ -134,13 +134,13 @@ class Test_LanguageMapResource(DataMixin, TestCase):
     
     def setUp(self):
         self.loc1 = Location.objects.create(
-            isocode=self.lang1.isocode,
+            glottocode=self.lang1.glottocode,
             latitude=1.0,
             longitude=-5.6,
             editor=self.editor
         )
         self.loc2 = Location.objects.create(
-            isocode=self.lang2.isocode,
+            glottocode=self.lang2.glottocode,
             latitude=-20.0,
             longitude=100.1,
             editor=self.editor

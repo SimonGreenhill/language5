@@ -58,13 +58,13 @@ def show_map(location, language=None, radius=7):
     near = Location.objects.filter(
         latitude__range=(location.latitude - radius, location.latitude + radius),
         longitude__range=(location.longitude - radius, location.longitude + radius),
-    ).exclude(isocode=location.isocode)
-    coords = {loc.isocode: (loc.latitude, loc.longitude) for loc in near}
+    ).exclude(pk=location.pk)
+    coords = {loc.glottocode: (loc.latitude, loc.longitude) for loc in near}
     nearby = {}
-    # one marker per isocode; prefer the language over its dialects
-    for lang in Language.objects.filter(isocode__in=coords).order_by('-dialect', 'language'):
-        lat, lng = coords[lang.isocode]
-        nearby[lang.isocode] = {'name': lang.language, 'url': lang.get_absolute_url(), 'lat': lat, 'lng': lng}
+    # one marker per location; prefer the language over its dialects
+    for lang in Language.objects.filter(glottocode__in=coords).order_by('-dialect', 'language'):
+        lat, lng = coords[lang.glottocode]
+        nearby.setdefault(lang.glottocode, {'name': lang.language, 'url': lang.get_absolute_url(), 'lat': lat, 'lng': lng})
     return {
         'latitude': location.latitude,
         'longitude': location.longitude,

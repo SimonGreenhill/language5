@@ -182,13 +182,21 @@ class Link(TrackedModel):
 
 @reversion.register
 class Location(TrackedModel):
-    isocode = models.CharField(max_length=3, db_index=True)
+    glottocode = models.CharField(max_length=8, unique=True,
+        help_text="Glottolog languoid (set by sync_locations)")
     longitude = models.FloatField(help_text="Longitude")
     latitude = models.FloatField(help_text="Latitiude")
 
     class Meta:
         verbose_name_plural = "Geographical Locations"
         db_table = 'locations'
+
+
+def locations_for(languages):
+    """{language.pk: Location}, matched by glottocode"""
+    languages = list(languages)
+    locs = Location.objects.in_bulk({L.glottocode for L in languages if L.glottocode}, field_name='glottocode')
+    return {L.pk: locs[L.glottocode] for L in languages if L.glottocode in locs}
 
 
 @reversion.register

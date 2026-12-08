@@ -23,12 +23,12 @@ class DataMixin:
         cls.lang1 = Language.objects.create(
             language='A', slug='langa',
             information='i.1', classification='a, b',
-            isocode='aaa', editor=cls.editor
+            isocode='aaa', glottocode='aaaa1234', editor=cls.editor
         )
         cls.lang2 = Language.objects.create(
             language='B', slug='langb',
             information='i.2', classification='c, d, e',
-            isocode='bbb', editor=cls.editor
+            isocode='bbb', glottocode='bbbb1234', editor=cls.editor
         )
 
         # some sources

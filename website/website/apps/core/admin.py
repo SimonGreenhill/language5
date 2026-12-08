@@ -87,7 +87,8 @@ class LinkAdmin(TrackedModelAdmin, VersionAdmin):
 @admin.register(Location)
 class LocationAdmin(TrackedModelAdmin, VersionAdmin):
     date_hierarchy = 'added'
-    list_display = ('isocode', 'latitude', 'longitude')
-    list_filter = ('editor', 'isocode', )
+    list_display = ('glottocode', 'latitude', 'longitude')
+    list_filter = ('editor', )
+    search_fields = ('glottocode', )
 
 

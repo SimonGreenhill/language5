@@ -10,13 +10,13 @@ from website.apps.maps.views import prepare_map_data
 class DataMixinLocations(DataMixin):
     def setUp(self):
         self.loc1 = Location.objects.create(
-            isocode=self.lang1.isocode,
+            glottocode=self.lang1.glottocode,
             latitude=1.0,
             longitude=-5.6,
             editor=self.editor
         )
         self.loc2 = Location.objects.create(
-            isocode=self.lang2.isocode,
+            glottocode=self.lang2.glottocode,
             latitude=-20.0,
             longitude=100.1,
             editor=self.editor
@@ -86,9 +86,9 @@ class TestPrepareMapDataUtility(DataMixinLocations, TestCase):
             loan_source=None,
             editor=self.editor
         )
-        # no isocode but create a spare location just in case.
+        # no glottocode but create a spare location just in case.
         Location.objects.create(
-            isocode='xxx',
+            glottocode='xxxx1234',
             latitude=-292.4,
             longitude=221.09,
             editor=self.editor
