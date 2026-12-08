@@ -15,7 +15,27 @@ Local data, Glottolog v5.4: 1068 of 1081 languages located (was 998). Unlocated:
 
 ## Deploy
 
-    git pull && manage.py migrate        # empties locations: maps blank until next step
+    git pull && manage.py migrate        # empties locations and prunes their history: maps blank until next step
     manage.py sync_locations <cldf>      # dry run
     manage.py sync_locations <cldf> --apply
     collectstatic / restart uWSGI
+
+## Languages without a glottocode (no location)
+
+Suggestions from Glottolog v5.4, to check before setting. None applied.
+
+| TNG slug | Suggestion | Confidence |
+|---|---|---|
+| magi-musak | `musa1266` Aisi (ISO mmq, alias Musak) | medium: Glottolog puts it in East Sogeram, TNG in Wanang/Emuan |
+| unknown1 (possibly Konomala) | `kono1269` Konomala | low: name says "possibly"; Austronesian |
+| proto-north-adelbert | `nort3379` Northern Adelbert, or `grea1298` Greater Northern Adelbert | medium |
+| proto-tibor-omosa | none; nearest `kumi1250` Kumil-Tibor, `omos1240` Omosan | low |
+| proto-pihom | none; Glottolog splits Pihom into Kumil-Tibor and Omosan | none |
+| proto-isumrud | none (Ross's Isumrud: Dimir, Kowan, Mabuso, not a Glottolog node) | none |
+| proto-central-sogeram | none; parent `soge1235` Sogeram | none |
+| proto-sub-rai | none; parent `raic1241` Rai Coast | none |
+| proto-eleman-koriki | none; nearest `nucl1580` Eleman | low |
+| kupera-pukwa, mowata | no name match | none |
+| mohr | `mohr1238` Mohrano (dialect, name only) | low |
+
+`proto-lower-sepik` has `lowe1437`, a family node with no coordinates in Glottolog.

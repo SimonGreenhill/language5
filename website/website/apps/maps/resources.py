@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 from django.db.models import Count
 from django.urls import reverse
 
@@ -7,20 +9,6 @@ from tastypie.cache import SimpleCache
 
 from website.apps.core.models import Language, locations_for
 
-
-class MapObj:
-    def __init__(self, adict):
-        self.isocode = None
-        self.language = None
-        self.label = None
-        self.longitude = None
-        self.latitude = None
-        self.url = None
-        
-        for k, v in adict.items():
-            setattr(self, k, v)
-        
-        
 
 class LanguageMapResource(Resource):
     label = fields.CharField(attribute='label')
@@ -50,14 +38,14 @@ class LanguageMapResource(Resource):
         langs = [L for L in Language.objects.annotate(count=Count('lexicon')).order_by('language', 'dialect') if L.count > 0]
         locations = locations_for(langs)
         return [
-            MapObj({
-                'isocode': L.isocode,
-                'language': L.language,
-                'label': L.language,
-                'url': reverse('language-detail', kwargs={'language': L.slug}),
-                'count': L.count,
-                'latitude': locations[L.pk].latitude,
-                'longitude': locations[L.pk].longitude,
-            })
+            SimpleNamespace(
+                isocode=L.isocode,
+                language=L.language,
+                label=L.language,
+                url=reverse('language-detail', kwargs={'language': L.slug}),
+                count=L.count,
+                latitude=locations[L.pk].latitude,
+                longitude=locations[L.pk].longitude,
+            )
             for L in langs if L.pk in locations
         ]
