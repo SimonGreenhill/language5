@@ -391,6 +391,15 @@ class Test_FamilyDetail(BaseMixin, TestCase):
         self.assertContains(response, 'Other Lang')
         self.assertContains(response, 'Not placed in the Glottolog tree (1)')
 
+    def test_tree_places_language_by_glottocode_without_family_link(self):
+        self.language2.glottocode = 'xxxx1234'
+        self.language2.save()  # Mayan language, not linked to Austronesian
+        self.family1.glottolog_tree = {'aust1307': ['Austronesian', 'family', None],
+                                       'xxxx1234': ['Other Lang', 'language', 'aust1307']}
+        self.family1.save()
+        response = self.client.get(reverse('family-detail', kwargs={'slug': 'austronesian'}))
+        self.assertIn(self.language2, response.context['tree'].tng['xxxx1234'])
+
     def test_no_tree_without_glottolog_data(self):
         response = self.client.get(reverse('family-detail', kwargs={'slug': 'mayan'}))
         self.assertNotContains(response, 'Coverage by subgroup')

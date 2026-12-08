@@ -1,6 +1,6 @@
 import re
 
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
@@ -210,7 +210,11 @@ class FamilyDetail(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context.update(list_seo_context(self.request))
-        records = kwargs['object'].language_set.annotate(count=Count('lexicon')).order_by('language', 'dialect')
+        family = kwargs['object']
+        # also match by glottocode, so languages whose family link is stale still appear in the tree
+        records = Language.objects.filter(
+            Q(pk__in=family.language_set.values('pk')) | Q(glottocode__in=list(family.glottolog_tree))
+        ).annotate(count=Count('lexicon')).order_by('language', 'dialect')
         context['tree'] = Tree(kwargs['object'].glottolog_tree, records)
         return context
 
